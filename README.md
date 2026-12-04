@@ -64,12 +64,12 @@ Any other file is read as a $\lambda_\square$ program ([format.md](doc/format.md
 |---------|--------|-------|--------------------------|--------------|
 | `c` | `.c` and `.h` (Clight) | untyped | a C compiler and the CertiRocq runtime | the stages up to LambdaANF verified (CertiRocq); C code generation and printer unverified, see [review.md](doc/review.md#c) |
 | `wasm` | `.wasm` | untyped | a Wasm engine with tail calls (e.g. Wasmtime, Node.js) | verified compiler (CertiRocq-Wasm); binary printer tested, not verified |
-| `llvm` (experimental) | `.ll` | untyped | clang 15 or later and the CertiRocq runtime | partial, see [backends.md](doc/backends.md#llvm) |
-| `ocaml` | `.mlf` (Malfunction) | untyped | `malfunction` and the OCaml compiler | verified compiler to Malfunction (verified extraction, `CompileCorrect.compile_correct`), not composed with the middle-end theorem; Malfunction and the OCaml compiler are trusted, see [review.md](doc/review.md#ocaml) |
+| `llvm` | `.ll` | untyped | clang 15 or later and the CertiRocq runtime | verified from $\lambda_\square$ to Vellvm syntax for programs with a first-order result, under a hypothesis on the runtime; printer unverified, see [review.md](doc/review.md#llvm) |
+| `ocaml` | `.mlf` (Malfunction) | untyped | `malfunction` and the OCaml compiler | verified compiler to Malfunction (verified extraction, `CompileCorrect.compile_correct`), not composed with the middle-end theorem; the glue assumes the axiom `trust_coq_kernel`; Malfunction and the OCaml compiler are trusted, see [review.md](doc/review.md#ocaml) |
 | `cakeml` | `.cml` | untyped | the CakeML compiler | verified compiler to CakeML's AST, composed with the middle end (`peregrine_untyped_cakeml`); printer and type inference unverified, see [backends.md](doc/backends.md#cakeml) |
 | `rust` | `.rs` | typed (types of untyped input are inferred) | `rustc` or `cargo` and the `bumpalo` crate (`rug` for some `--rust-numbers`) | typed erasure verified; printer unverified |
 | `elm` | `.elm` | typed (types of untyped input are inferred) | the Elm compiler | typed erasure verified; printer unverified |
-| `lean` | `.lean` | untyped | Lake and the runtime in [lean/](lean/) | unverified |
+| `lean` (experimental) | `.lean` | untyped | Lake and the runtime in [lean/](lean/) | unverified |
 | `fsharp` (experimental) | `.fs` | untyped | the .NET SDK | unverified |
 | `koka` (experimental) | `.kk` | untyped | the Koka compiler | unverified |
 | `koka-typed` (experimental) | `.kk` | typed (types of untyped input are inferred) | the Koka compiler | unverified |
