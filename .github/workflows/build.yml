@@ -72,6 +72,10 @@ jobs:
         timeout-minutes: 300
         run: |
           opam repo add rocq-released https://rocq-prover.org/opam/released
+          # Packages whose released tarball does not match its checksum,
+          # fetched from the tagged commit (coq-wasm 2.2.1: the tarball of the
+          # renamed repository WasmCert-Rocq differs from the released one)
+          opam repo add peregrine-overlay .github/opam-overlay --rank=1
           # CertiRocq up to 6b4ab870 installs CertiRocq/extraction/extraction.v,
           # which CompCert's build loads in place of its own, so coq-compcert
           # cannot be rebuilt while it is installed. A switch restored from an
