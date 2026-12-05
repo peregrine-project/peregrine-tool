@@ -70,6 +70,10 @@ Qed.
 
 Local Arguments CakeMLBackend.extract_cakeml : simpl never.
 
+Lemma bind_ok_inv {A B} (m : result' A) (k : A -> result' B) r :
+  (x <- m ;; k x) = Ok r -> exists a, m = Ok a /\ k a = Ok r.
+Proof. destruct m as [a|e]; cbn; [eauto|discriminate]. Qed.
+
 (** Only the CakeML backend produces CakeML programs. *)
 Lemma peregrine_backend_cakeml c p file warnings out :
   peregrine_backend c p file = Ok (warnings, CakeMLProgram out) ->
@@ -77,17 +81,13 @@ Lemma peregrine_backend_cakeml c p file warnings out :
     CakeMLBackend.extract_cakeml c.(const_remappings_opts) c.(custom_attributes_opts) opts file q
       = Ok (warnings, out).
 Proof.
-  unfold peregrine_backend, run_backend. intros h.
-  destruct check_lowered; cbn in h; [|discriminate].
-  destruct (backend_opts c) as [| | | | | |opts| | | | | |] eqn:hb; cbn -[CakeMLBackend.extract_cakeml] in h;
-    repeat (match type of h with context [@bind _ _ _ _ ?x _] =>
-              let e := fresh "e" in destruct x eqn:e end;
-            cbn -[CakeMLBackend.extract_cakeml] in h);
+  unfold peregrine_backend. intros h.
+  apply bind_ok_inv in h as (u & _ & h). revert h.
+  unfold run_backend.
+  destruct (backend_opts c) as [o|o|o|o|o|o|o|o|o|o|o|o|o] eqn:hb; intros h;
+    repeat (let x := fresh "x" in let hx := fresh "hx" in apply bind_ok_inv in h as (x & hx & h));
     try discriminate.
-  match goal with
-  | e : PAst_to_EAst p = Ok ?q, e' : CakeMLBackend.extract_cakeml _ _ _ _ _ = Ok ?r |- _ =>
-      exists opts, q; destruct r; injection h as -> ->; auto
-  end.
+  injection h as hw ho. destruct x0 as [w o']. cbn in hw, ho. subst. now exists o, x.
 Qed.
 
 (** The correctness of the CakeML output [out] for the lambda-box program
