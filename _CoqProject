@@ -50,6 +50,8 @@ theories/erasure/EFirstOrderCorrect.v
 theories/erasure/EFirstOrderTyped.v
 theories/PipelineFirstOrder.v
 theories/PipelineCakeML.v
+theories/PipelineLLVM.v
+theories/PipelineLLVMWitness.v
 
 theories/lean/LeanIR.v
 theories/lean/LeanCompile.v
