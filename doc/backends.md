@@ -7,11 +7,11 @@ The table below summarises supported the backends
 
 | Backend      | Source  | Verified | Verified printer | Target format       | Readability | Memory handling |
 |--------------|---------|----------|------------------|---------------------|-------------|-----------------|
-| C            | untyped | ✓ | ✗ | C-light                    | ✗ | Verified GC |
-| WebAssembly  | untyped | ✓ | ✓ | Binary format              | ✗ | Bump allocator, no GC |
+| C            | untyped | partial, see below | ✗ | C-light                    | ✗ | Verified GC |
+| WebAssembly  | untyped | ✓ | ✗ | Binary format              | ✗ | Bump allocator, no GC |
 | LLVM (experimental) | untyped | partial, see below | ✗ | Textual LLVM IR (`.ll`) | ✗ | CertiRocq GC (`gc_stack.c`) |
 | OCaml        | untyped | ✓ | ✗ | Malfunction Serialized AST | ✗ | GC |
-| CakeML       | untyped | ✓ | ✓ | Serialized AST             | ✗ | GC |
+| CakeML       | untyped | ✓ | ✗ | Serialized AST             | ✗ | GC |
 | Rust         | typed (untyped: experimental) | ✗ | ✗ | Source language            | ✓ | Bump allocator, no GC |
 | Elm          | typed (untyped: experimental) | ✗ | ✗ | Source language            | ✓ | - |
 | Lean         | untyped | ✗ | ✗ | Source language            | ✗ | Reference counting (Lean runtime) |
@@ -19,7 +19,9 @@ The table below summarises supported the backends
 | Koka (experimental) | untyped | ✗ | ✗ | Source language     | ✗ | Reference counting (Perceus) |
 | Koka, typed (experimental) | typed (untyped: inferred) | ✗ | ✗ | Source language | ✓ | Reference counting (Perceus) |
 | AST (debug)  | either  | ✓ | ✓ | Serialized AST             | ✗ | - |
-| Eval (debug) | either  | ✓ | ✗ | -                          | ✗ | -  |
+| Eval (debug) | either  | ✗ | ✗ | -                          | ✗ | -  |
+
+[review.md](review.md) lists, for each backend, the theorem, the trusted definitions and what is outside the proof.
 
 
 ## C
@@ -29,6 +31,8 @@ Implemented in [CertiRocq](https://github.com/CertiRocq/certirocq/).
 
 Output — a C-light program as a single `.c` and `.h` file. The CLI writes a `.c` file plus a `.h` header; the C must be linked against the CertiRocq runtime and glue code (see the [CertiRocq plugin docs](https://github.com/CertiRocq/certirocq/wiki/The-CertiRocq-plugin#compiling-the-generated-c-code)). The C output can then be compiled with [CompCert](https://compcert.org/) or any standard C compiler.
 
+What is proved: the translation from $\lambda_\square$ to LambdaANF and the LambdaANF passes (CertiRocq's `anf_correct_top` and `anf_pipeline_correct`). The C code generator that the pipeline uses, `LambdaANF_to_Clight_stack.v`, has no correctness theorem: `LambdaANF_to_Clight_correct.v` proves an older generator, is not in CertiRocq's `_CoqProject` and does not compile ([CertiRocq/certirocq#64](https://github.com/CertiRocq/certirocq/issues/64)). Code generation and the printer ([src/printC/printClight.ml](/src/printC/printClight.ml)) are therefore unverified; see [review.md](review.md#c).
+
 ## WebAssembly
 
 WebAssembly(Wasm) backend extracting to Wasm binary format. It uses the Wasm 2.0 standard with tail-call extension. It accepts both typed and untyped ASTs as input.
@@ -37,6 +41,8 @@ Implemented in [CertiRocq](https://github.com/CertiRocq/certirocq/).
 Output — a file the binary-encoded Wasm module. The CLI writes a `.wasm` file. The module exports the main function as `main_function`.
 The code can be executed by any Wasm 2.0 compatible runtime that supports the [tail-call extension](https://webassembly.org/features/) (e.g. recent Node.js, Wasmtime, modern browsers).
 
+What is proved: CertiRocq's `LambdaANF_Wasm_related` relates the evaluation of the LambdaANF program to the execution of the module in WasmCert-Coq's semantics. The binary encoding is WasmCert-Coq's `binary_of_module`, which has round-trip tests but no correctness theorem; see [review.md](review.md#webassembly).
+
 ## LLVM
 
 LLVM backend extracting to textual LLVM IR. It accepts both typed and untyped ASTs as input. Experimental.
@@ -44,7 +50,7 @@ Implemented in `CertiRocq.CodegenLLVM`, which is in no CertiRocq release and not
 
 Output — a single `.ll` module that defines `i64 @certirocq_main(ptr %tinfo)` and declares `@garbage_collect`. It uses the value representation and runtime of the C backend: link it with CertiRocq's `gc_stack.c` (in `$(coqc -where)/user-contrib/CertiRocq/Plugin/runtime/`) and a C `main` that calls `make_tinfo()` and then `certirocq_main`, e.g. `clang prog.ll main.c gc_stack.c`. The C glue that prints values works on the result as well (see [test/src/c.ts](/test/src/c.ts)).
 
-What is proved ([`LLVM_sim_exp.v`](https://github.com/peregrine-project/certirocq/blob/peregrine/theories/CodegenLLVM/LLVM_sim_exp.v), theorem `LambdaANF_to_LLVM_correct`): when a LambdaANF program terminates with a value, the emitted module, run in Vellvm's semantics, either runs out of memory or returns a word that represents that value. The theorem assumes `runtime_correct`, a specification of `garbage_collect` and `make_tinfo` that is not proved for the real `gc_stack.c`, and that the program is `llvm_restricted`: no primitive operations, no primitive values other than 63-bit integers, no nested function definitions, boxed constructors with ordinals below 251 (`gc_stack.c` does not scan the fields of objects whose tag is 251 or more, OCaml's no-scan tags), and allocation chunks that fit in the nursery of `gc_stack.c`. The backend rejects a program with a boxed constructor ordinal of 251 or more, an allocation chunk larger than the nursery, or an allocating primitive (no GC roots would be registered around it); other programs outside these restrictions are compiled with a warning, and nothing is proved for them. Divergence is not covered, nor is the LambdaBox to LambdaANF part, which is the same as for the C backend. The printer from Vellvm's AST to `.ll` text, and clang, are outside the proof.
+What is proved ([`LLVM_sim_exp.v`](https://github.com/peregrine-project/certirocq/blob/peregrine/theories/CodegenLLVM/LLVM_sim_exp.v), theorem `LambdaANF_to_LLVM_correct`): when a LambdaANF program terminates with a value, the emitted module, run in Vellvm's semantics, either runs out of memory or returns a word that represents that value. The theorem assumes `runtime_correct`, a specification of `garbage_collect` and `make_tinfo` that is not proved for the real `gc_stack.c`, and that the program is `llvm_restricted`: no primitive operations, no primitive values other than 63-bit integers, no nested function definitions, boxed constructors with ordinals below 251 (`gc_stack.c` does not scan the fields of objects whose tag is 251 or more, OCaml's no-scan tags), and allocation chunks that fit in the nursery of `gc_stack.c`. The backend rejects a program with a boxed constructor ordinal of 251 or more, an allocation chunk larger than the nursery, or an allocating primitive (no GC roots would be registered around it); other programs outside these restrictions are compiled with a warning, and nothing is proved for them. `LambdaBox_to_LLVM_correct_metarocq` extends the theorem to the λ□ program: when it evaluates in MetaRocq's semantics to a tree of constructors, and a boolean test of the intermediate programs (`llvm_checks`, which the backend does not run) holds, the module runs out of memory or returns a word that represents that value ([review.md](review.md#llvm) gives the statement and its hypotheses). Divergence is not covered. The printer from Vellvm's AST to `.ll` text, and clang, are outside the proof.
 
 After CertiRocq, Peregrine marks `tail` a call whose result the block returns at once and whose arguments are `i64` values or the thread info ([`LLVMTail.v`](/theories/backends/LLVMTail.v), #134). Vellvm gives the marker no semantics, so the pass preserves the behaviour in Vellvm and the theorem extends to the marked module ([`LLVMTail_correct.v`](/theories/backends/LLVMTail_correct.v)). That theorem holds whether the marker is right or not, so the promise the marker makes to LLVM is outside it. The marker is right because of two properties of the emitter that the pass does not check: it converts no `alloca` address to an `i64`, and it has unlinked every shadow-stack frame of the caller at such a call. At the current CertiRocq pin only the calls of `Eapp` have that shape, and the pipeline rarely emits them: a call in tail position is an `Eletapp`, followed by the restore of the frame pointer, so tail recursion still grows the native stack. With the frame change of CertiRocq/certirocq#155 (396d1204), the calls of such an `Eletapp` are marked too, and clang can turn them into jumps: on Fannkuch the peak goes from 324 MB to 11 MB.
 
@@ -70,7 +76,7 @@ As for OCaml, the backend checks a precondition (`cakeml_check` in [`CakeMLBacke
 
 Rust backend extracting to surface level Rust code. The backend works on typed AST.
 Untyped input is accepted as well: the middle-end first annotates it with types by Hindley-Milner inference ([EHindleyMilner.v](/theories/erasure/EHindleyMilner.v)), reconstructing the datatype signatures (type parameters, constructor field types) from how the constructors are used in the program. It is proved that erasing the annotations gives back the input and that the annotations are well scoped; the annotations themselves are unverified. When the program is not typable this way (dependent elimination, type-level computation, an inductive used at two incompatible field types, a constant used before its declaration, unsupported term forms such as primitives) peregrine fails with a message naming the constant and the types that did not unify; provide a typed program in that case. The reconstructed signature is the most general one consistent with the uses seen, so it can be more polymorphic than the source declaration (a record field may become a type parameter), and the body of an erased type parameter is typed `()`. Only type parameters become type parameters of the output: a parameter to which some constructor application passes a value (a syntactic criterion), or that no field type mentions (a `Prop` or phantom parameter), is dropped. Typed extraction drops value and `Prop` parameters too, but keeps phantom ones. `let`-bound and local fixpoint definitions are not generalised, so a `let`-bound function used at two types is rejected, and an axiom gets the type `forall a. a`. Postponed work, including a proof that the annotations type the terms, is tracked in [#79](https://github.com/peregrine-project/peregrine-tool/issues/79).
-The backend is located in [`peregrine-project/rocq-typed-extraction`](https://github.com/peregrine-project/rocq-typed-extraction).
+The backend is located in [`peregrine-project/rocq-typed-extraction`](https://github.com/peregrine-project/rocq-typed-extraction): the printer is [`rust/theories/RustExtract.v`](https://github.com/peregrine-project/rocq-typed-extraction/blob/74dcbc960a8d4fa04496b84d6447611159bd6c70/rust/theories/RustExtract.v) at the pinned commit, and Peregrine's wrapper is [`RustBackend.v`](/theories/backends/RustBackend.v). Typed erasure and the typed middle-end are proved (MetaRocq's `erasure/theories/Typed/`, Peregrine's `peregrine_typed_typed_fo`); the printer and the runtime crates are trusted ([review.md](review.md#rust)).
 
 Output
 * A single file; written to `<file>.rs` by the CLI.
