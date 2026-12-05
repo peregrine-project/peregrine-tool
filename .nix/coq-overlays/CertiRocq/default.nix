@@ -39,13 +39,13 @@ mkCoqDerivation {
         metarocq-erasure-plugin.version
       ]
       [
-        (case "9.1" "51b14e4bb5f4580f00f60208ff8dbf31f3ad6f56" "69275dda18f238cc51ad736b692f29d325723345")
+        (case "9.1" "51b14e4bb5f4580f00f60208ff8dbf31f3ad6f56" "e2f02bf7e155c2da5598e81f190d09de6afd707a")
       ]
       null;
   release = {
-    "69275dda18f238cc51ad736b692f29d325723345" = {
-      rev = "69275dda18f238cc51ad736b692f29d325723345";
-      hash = "sha256-8ZDaThi3qYJb9h5cZGUIERs+L5csXT1RuNsGQkgiRSo=";
+    "e2f02bf7e155c2da5598e81f190d09de6afd707a" = {
+      rev = "e2f02bf7e155c2da5598e81f190d09de6afd707a";
+      hash = "sha256-xCU16QF2pFqKQq2RfSHhjW+yLUnpwqA8NNJnFp+V1gg=";
     };
   };
 
