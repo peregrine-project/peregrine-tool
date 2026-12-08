@@ -7,3 +7,10 @@ updates:
       day: "monday"
     labels:
       - "part: dependencies"
+  - package-ecosystem: "npm"
+    directory: "/test"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    labels:
+      - "part: dependencies"
