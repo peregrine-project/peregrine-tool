@@ -34,8 +34,10 @@ pin-depends: [
   # the shadow-stack change of CertiRocq/certirocq#155, and the
   # tail-call rewrite of a tail-position match (peregrine-project/certirocq#4)
   # the proof of merge_dup_funs_correct (peregrine-project/certirocq#6)
-  # and the fast Qed of LLVM_nonvacuity (peregrine-project/certirocq#7).
-  ["rocq-certirocq.dev" "git+https://github.com/peregrine-project/certirocq.git#69275dda18f238cc51ad736b692f29d325723345"]
+  # the fast Qed of LLVM_nonvacuity (peregrine-project/certirocq#7)
+  # and Decidable_map_UnionList at B -> Prop, which removes a universe
+  # cycle with Vellvm (peregrine-project/certirocq#17).
+  ["rocq-certirocq.dev" "git+https://github.com/peregrine-project/certirocq.git#e2f02bf7e155c2da5598e81f190d09de6afd707a"]
   ["rocq-vellvm.dev" "git+https://github.com/vellvm/vellvm.git#b63a28a0a36cbae73a454d99a97bb8171568343e"]
   # The peregrine branch of peregrine-project/rocq-verified-extraction:
   # 0ed8aa88 (a merge of its rocq-9.1 branch at 64ced8c0, the same tree,
