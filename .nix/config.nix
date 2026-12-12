@@ -27,7 +27,7 @@
       # v0.2.1 ported to the MetaRocq snapshot, see rocq-peregrine.opam
       TypedExtraction.override.version = "74dcbc960a8d4fa04496b84d6447611159bd6c70";
       # The peregrine branch of peregrine-project/certirocq, see rocq-peregrine.opam
-      CertiRocq.override.version = "69275dda18f238cc51ad736b692f29d325723345";
+      CertiRocq.override.version = "e2f02bf7e155c2da5598e81f190d09de6afd707a";
       # CertiRocq needs coq-wasm >= 2.2.1
       wasmcert.override.version = "2.2.1";
       verified-extraction.override.version = "f999f40ca7a2ecb52d71b5497a417ec46c5c0403";
