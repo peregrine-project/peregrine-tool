@@ -10,7 +10,7 @@
   "license": "MIT",
   "description": "",
   "dependencies": {
-    "elm-test": "0.19.1-revision15"
+    "elm-test": "0.19.1-revision18"
   },
   "devDependencies": {
     "@types/node": "^22.13.10",
