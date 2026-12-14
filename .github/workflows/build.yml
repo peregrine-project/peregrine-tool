@@ -164,7 +164,7 @@ jobs:
           npm install -g elm-test@0.19.1-revision9
 
       - name: Set up GHC
-        uses: haskell-actions/setup@v2.12.1
+        uses: haskell-actions/setup@v2.13.0
         id: haskell-setup
         with:
           ghc-version: ${{env.GHC_VERSION}}
