@@ -1,0 +1,12 @@
+(executable
+ (name check)
+ (libraries Peregrine))
+
+(rule
+ (alias runtest)
+ (deps
+  expected
+  (glob_files *.attr)
+  (glob_files *.ast))
+ (action
+  (run ./check.exe %{exe:../../../bin/main.exe} .)))

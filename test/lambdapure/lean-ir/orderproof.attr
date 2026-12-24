@@ -1,0 +1,14 @@
+; lean_order for sumbool, whose constructors have proofs as arguments. The
+; middle-end removes the proofs, so the constructors have Lean's representation,
+; but left comes first: the declaration is false, and it is trusted. The value
+; is not that of the program (221). The error for constructors that keep an
+; argument is tested in theories/lambdapure/Remap.v (order_with_proofs).
+(attributes_config
+  ()
+  ((((MPfile ("PrimInt63" "Int63" "Cyclic" "Numbers" "Corelib")) "add") (remapped_constant None 2 false false "Nat.add"))
+   (((MPfile ("PrimInt63" "Int63" "Cyclic" "Numbers" "Corelib")) "mul") (remapped_constant None 2 false false "Nat.mul"))
+   (((MPdot (MPfile ("LeanRemap")) "Decide") "lt_dec") (remapped_constant None 2 false false "Nat.decLt")))
+  ()
+  ()
+  ((((MPdot (MPfile ("LeanRemap")) "Decide") "lt_dec") "lean_order")
+   (((MPdot (MPfile ("LeanRemap")) "Decide") "lt_dec") "lean_numbers")))

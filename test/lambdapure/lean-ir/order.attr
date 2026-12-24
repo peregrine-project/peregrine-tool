@@ -1,0 +1,18 @@
+; Constants whose result type has Lean's constructors in Lean's order. For
+; lt_or_gt this is false: a declaration is trusted.
+(attributes_config
+  ()
+  ((((MPfile ("PrimInt63" "Int63" "Cyclic" "Numbers" "Corelib")) "add") (remapped_constant None 2 false false "Nat.add"))
+   (((MPfile ("PrimInt63" "Int63" "Cyclic" "Numbers" "Corelib")) "mul") (remapped_constant None 2 false false "Nat.mul"))
+   (((MPfile ("Init")) "decLt") (remapped_constant None 2 false false "Nat.decLt"))
+   (((MPfile ("Nat" "Init" "Corelib")) "sub") (remapped_constant None 2 false false "Nat.sub"))
+   (((MPdot (MPfile ("LeanRemap")) "CompareInt") "lt_or_gt") (remapped_constant None 2 false false "Nat.decLt")))
+  ()
+  ()
+  ((((MPfile ("PrimInt63" "Int63" "Cyclic" "Numbers" "Corelib")) "add") "lean_numbers")
+   (((MPfile ("PrimInt63" "Int63" "Cyclic" "Numbers" "Corelib")) "mul") "lean_numbers")
+   (((MPfile ("Init")) "decLt") "lean_numbers")
+   (((MPdot (MPfile ("LeanRemap")) "CompareInt") "lt_or_gt") "lean_numbers")
+   (((MPfile ("Init")) "decLt") "lean_order")
+   (((MPfile ("Nat" "Init" "Corelib")) "sub") "lean_order")
+   (((MPdot (MPfile ("LeanRemap")) "CompareInt") "lt_or_gt") "lean_order")))

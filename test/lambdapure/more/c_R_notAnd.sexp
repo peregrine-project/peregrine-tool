@@ -1,0 +1,22 @@
+(impure_program
+ "LcnfProof.Corpus.Examples.R_notAnd"
+ (decls
+  (decl "LcnfProof.Corpus.Examples.R_notAnd" () u8 (let 0 tobj (fap "LcnfProof.Corpus.Examples.R_notAnd._closed_0" ()) (ret 0)))
+  (decl "LcnfProof.Corpus.Examples.Ex.cand" ((0 tobj) (1 tobj) (2 erased) (3 tobj) (4 tobj)) tobj (let 5 tobj (fap "LcnfProof.Corpus.Examples.Ex.cand._redArg" ((var 0) (var 1) (var 3) (var 4))) (ret 5)))
+  (decl "LcnfProof.Corpus.Examples.Ex.cfalse" ((0 erased) (1 tobj) (2 tobj)) tobj (ret 2))
+  (decl "LcnfProof.Corpus.Examples.Ex.cnot" ((0 tobj) (1 erased) (2 tobj) (3 tobj)) tobj (let 4 tobj (ap 0 (erased (var 3) (var 2))) (ret 4)))
+  (decl "LcnfProof.Corpus.Examples.Ex.ctrue" ((0 erased) (1 tobj) (2 tobj)) tobj (ret 1))
+  (decl "LcnfProof.Corpus.Examples.Ex.notAnd" ((0 erased) (1 tobj) (2 tobj)) tobj (let 3 tobj (fap "LcnfProof.Corpus.Examples.Ex.notAnd._redArg" ((var 1) (var 2))) (ret 3)))
+  (decl "LcnfProof.Corpus.Examples.R_notAnd._closed_0" () tobj (let 0 (enum "Bool" u8) (lit_u8 0) (let 1 (enum "Bool" u8) (lit_u8 1) (let 2 tobj (fap "LcnfProof.Corpus.Examples.Ex.notAnd._redArg" ((var 1) (var 0))) (ret 2)))))
+  (decl "LcnfProof.Corpus.Examples.Ex.cand._redArg" ((0 tobj) (1 tobj) (2 tobj) (3 tobj)) tobj (let 4 tobj (ap 1 (erased (var 2) (var 3))) (let 5 tobj (ap 0 (erased (var 4) (var 3))) (ret 5))))
+  (decl "LcnfProof.Corpus.Examples.Ex.cfalse._redArg" ((0 tobj)) tobj (ret 0))
+  (decl "LcnfProof.Corpus.Examples.Ex.cnot._redArg" ((0 tobj) (1 tobj) (2 tobj)) tobj (let 3 tobj (ap 0 (erased (var 2) (var 1))) (ret 3)))
+  (decl "LcnfProof.Corpus.Examples.Ex.ctrue._redArg" ((0 tobj)) tobj (ret 0))
+  (decl "LcnfProof.Corpus.Examples.Ex.notAnd._redArg" ((0 tobj) (1 tobj)) tobj (let 2 tobj (fap "LcnfProof.Corpus.Examples.Ex.notAnd._redArg._closed_0" ()) (let 3 tobj (fap "LcnfProof.Corpus.Examples.Ex.notAnd._redArg._closed_1" ()) (let 4 tobj (fap "LcnfProof.Corpus.Examples.Ex.cand._redArg" ((var 2) (var 3) (var 1) (var 0))) (ret 4)))))
+  (decl "LcnfProof.Corpus.Examples.Ex.notAnd._redArg._closed_0" () tobj (let 0 obj (pap "LcnfProof.Corpus.Examples.Ex.notAnd._redArg._lam_2" ()) (ret 0)))
+  (decl "LcnfProof.Corpus.Examples.Ex.notAnd._redArg._closed_1" () tobj (let 0 obj (pap "LcnfProof.Corpus.Examples.Ex.notAnd._redArg._lam_3" ()) (ret 0)))
+  (decl "LcnfProof.Corpus.Examples.Ex.notAnd._redArg._lam_2" ((0 erased) (1 tobj) (2 tobj)) tobj (ret 1))
+  (decl "LcnfProof.Corpus.Examples.Ex.notAnd._redArg._lam_3" ((0 erased) (1 tobj) (2 tobj)) tobj (ret 2)))
+ (externs)
+ (inductives)
+ (expected (num 1)))

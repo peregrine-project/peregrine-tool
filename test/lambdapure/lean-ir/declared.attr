@@ -1,0 +1,23 @@
+; As undeclared.attr, with the constructors of the result types that correspond
+; to false and true of Lean's Bool, in this order. The numbers of the programs
+; stay below 2^63, which lean_numbers states.
+(attributes_config
+  ()
+  ((((MPfile ("PrimInt63" "Int63" "Cyclic" "Numbers" "Corelib")) "add") (remapped_constant None 2 false false "Nat.add"))
+   (((MPfile ("PrimInt63" "Int63" "Cyclic" "Numbers" "Corelib")) "mul") (remapped_constant None 2 false false "Nat.mul"))
+   (((MPfile ("PrimInt63" "Int63" "Cyclic" "Numbers" "Corelib")) "eqb") (remapped_constant None 2 false false "Nat.decEq"))
+   (((MPfile ("PrimInt63" "Int63" "Cyclic" "Numbers" "Corelib")) "ltb") (remapped_constant None 2 false false "Nat.decLt"))
+   (((MPfile ("PrimInt63" "Int63" "Cyclic" "Numbers" "Corelib")) "leb") (remapped_constant None 2 false false "Nat.decLe"))
+   (((MPdot (MPfile ("LeanRemap")) "CompareInt") "lt_or_gt") (remapped_constant None 2 false false "Nat.decLt"))
+   (((MPdot (MPfile ("LeanRemap")) "Decide") "lt_dec") (remapped_constant None 2 false false "Nat.decLt")))
+  ()
+  ()
+  ((((MPfile ("PrimInt63" "Int63" "Cyclic" "Numbers" "Corelib")) "add") "lean_numbers")
+   (((MPfile ("PrimInt63" "Int63" "Cyclic" "Numbers" "Corelib")) "mul") "lean_numbers")
+   (((MPdot (MPfile ("LeanRemap")) "CompareInt") "lt_or_gt") "lean_numbers")
+   (((MPdot (MPfile ("LeanRemap")) "Decide") "lt_dec") "lean_numbers")
+   (((MPfile ("PrimInt63" "Int63" "Cyclic" "Numbers" "Corelib")) "eqb") "lean_result bool false true")
+   (((MPfile ("PrimInt63" "Int63" "Cyclic" "Numbers" "Corelib")) "ltb") "lean_result bool false true")
+   (((MPfile ("PrimInt63" "Int63" "Cyclic" "Numbers" "Corelib")) "leb") "lean_result bool false true")
+   (((MPdot (MPfile ("LeanRemap")) "CompareInt") "lt_or_gt") "lean_result comparison Gt Lt")
+   (((MPdot (MPfile ("LeanRemap")) "Decide") "lt_dec") "lean_result sumbool right left")))

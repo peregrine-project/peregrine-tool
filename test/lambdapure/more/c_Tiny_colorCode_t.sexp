@@ -1,0 +1,14 @@
+(impure_program
+ "LcnfProof.Corpus.PortProbe.Tiny.colorCode_t"
+ (decls
+  (decl "LcnfProof.Corpus.PortProbe.Tiny.colorCode" ((0 tobj)) tobj (let 1 tagged (lit_nat 4) (let 2 tobj (fap "Nat.mod" ((var 0) (var 1))) (let 3 tagged (lit_nat 0) (jp 4 ((5 (enum "LcnfProof.Corpus.PortProbe.Tiny.Color" u8))) (let 6 (enum "Bool" u8) (fap "LcnfProof.Corpus.PortProbe.Tiny.isRed" ((var 5))) (cases 6 ((alt (ctor_info "Bool.false" 0 0 0 0) (ret 3)) (alt (ctor_info "Bool.true" 1 0 0 0) (let 7 tagged (lit_nat 1) (ret 7)))))) (let 8 (enum "Bool" u8) (fap "Nat.decEq" ((var 2) (var 3))) (cases 8 ((alt (ctor_info "Bool.false" 0 0 0 0) (let 9 tagged (lit_nat 1) (let 10 (enum "Bool" u8) (fap "Nat.decEq" ((var 2) (var 9))) (cases 10 ((alt (ctor_info "Bool.false" 0 0 0 0) (let 11 tagged (lit_nat 2) (let 12 (enum "Bool" u8) (fap "Nat.decEq" ((var 2) (var 11))) (cases 12 ((alt (ctor_info "Bool.false" 0 0 0 0) (let 13 (enum "LcnfProof.Corpus.PortProbe.Tiny.Color" u8) (lit_u8 3) (jmp 4 ((var 13))))) (alt (ctor_info "Bool.true" 1 0 0 0) (let 14 (enum "LcnfProof.Corpus.PortProbe.Tiny.Color" u8) (lit_u8 2) (jmp 4 ((var 14)))))))))) (alt (ctor_info "Bool.true" 1 0 0 0) (let 15 (enum "LcnfProof.Corpus.PortProbe.Tiny.Color" u8) (lit_u8 1) (jmp 4 ((var 15)))))))))) (alt (ctor_info "Bool.true" 1 0 0 0) (let 16 (enum "LcnfProof.Corpus.PortProbe.Tiny.Color" u8) (lit_u8 0) (jmp 4 ((var 16)))))))))))))
+  (decl "LcnfProof.Corpus.PortProbe.Tiny.colorCode_t" () tobj (let 0 tobj (fap "LcnfProof.Corpus.PortProbe.Tiny.colorCode_t._closed_0" ()) (ret 0)))
+  (decl "LcnfProof.Corpus.PortProbe.Tiny.isRed" ((0 (enum "LcnfProof.Corpus.PortProbe.Tiny.Color" u8))) u8 (cases 0 ((alt (ctor_info "LcnfProof.Corpus.PortProbe.Tiny.Color.red" 0 0 0 0) (let 1 (enum "Bool" u8) (lit_u8 1) (ret 1))) (default (let 2 (enum "Bool" u8) (lit_u8 0) (ret 2))))))
+  (decl "LcnfProof.Corpus.PortProbe.Tiny.colorCode_t._closed_0" () tobj (let 0 tagged (lit_nat 4) (let 1 tobj (fap "LcnfProof.Corpus.PortProbe.Tiny.colorCode" ((var 0))) (ret 1)))))
+ (externs
+  (extern "Nat.decEq" 2)
+  (extern "Nat.mod" 2))
+ (inductives
+  (inductive "Bool" 0 u8 ((constructor "Bool.false" 0 0 0 (ctor_info "Bool.false" 0 0 0 0) ()) (constructor "Bool.true" 1 0 0 (ctor_info "Bool.true" 1 0 0 0) ())))
+  (inductive "LcnfProof.Corpus.PortProbe.Tiny.Color" 0 u8 ((constructor "LcnfProof.Corpus.PortProbe.Tiny.Color.red" 0 0 0 (ctor_info "LcnfProof.Corpus.PortProbe.Tiny.Color.red" 0 0 0 0) ()) (constructor "LcnfProof.Corpus.PortProbe.Tiny.Color.green" 1 0 0 (ctor_info "LcnfProof.Corpus.PortProbe.Tiny.Color.green" 1 0 0 0) ()) (constructor "LcnfProof.Corpus.PortProbe.Tiny.Color.blue" 2 0 0 (ctor_info "LcnfProof.Corpus.PortProbe.Tiny.Color.blue" 2 0 0 0) ()) (constructor "LcnfProof.Corpus.PortProbe.Tiny.Color.black" 3 0 0 (ctor_info "LcnfProof.Corpus.PortProbe.Tiny.Color.black" 3 0 0 0) ()))))
+ (expected (num 1)))
