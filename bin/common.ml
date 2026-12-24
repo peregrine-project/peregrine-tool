@@ -35,7 +35,8 @@ type copts = {
   attrs: string list;
   passes: passes;
   (* Fail instead of warning when the OCaml or CakeML backend's program is
-     outside verified extraction's correctness theorem *)
+     outside verified extraction's correctness theorem, or the program of
+     lean-ir or lambdapure outside that of its translation *)
   strict_verified: bool;
 }
 let mk_copts verbose debug output_file attrs passes strict_verified = {

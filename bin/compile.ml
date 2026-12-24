@@ -302,6 +302,76 @@ let compile_backend t opts fo f_prog =
   let config = mk_config ~const_remaps:t.const_remaps ~ind_remaps:t.ind_remaps t.backend opts.passes in
   compile_aux opts fo ~typed:t.typed f_prog (Datatypes.Coq_inr config)
 
+(* lean-ir: the configuration of `ast anfc`, then the lambda ANF program
+   printed as a lambda-pure S-expression (theories/lambdapure/OfANF.v), for
+   lean-to-lambdabox's driver pg-lean-ir. *)
+(* The warnings of lean-ir and lambdapure: hypotheses of the correctness
+   theorem of the translation that the program does not satisfy. *)
+let check_theorem_warnings opts warnings =
+  let warnings = List.map caml_string_of_bytestring warnings in
+  if warnings <> [] && opts.strict_verified then begin
+    print_endline "Could not compile:";
+    List.iter print_endline warnings;
+    exit 1
+  end;
+  List.iter (fun w -> prerr_endline ("Warning: " ^ w)) warnings
+
+let lean_ir copts opts fo f_input =
+  let config = mk_config (ConfigUtils.AST' (mk_ast_config ANFC copts)) opts.passes in
+  let f_prog, attrs, stem = Frontend.load opts fo ~typed:false f_input in
+  let prog = f_prog |> read_file |> bytestring_of_caml_string in
+  let attrs = read_attrs opts attrs in
+  match Pipeline.peregrine_lean_ir (Datatypes.Coq_inr config) attrs opts.passes.inline_recursors (mk_inline_opts opts.passes) (mk_lbox_opts opts.passes) prog with
+  | ResultMonad.Ok (warnings, s) ->
+    check_theorem_warnings opts warnings;
+    let f = get_out_file opts stem "sexp" in
+    write_res f (fun f -> output_string f (caml_string_of_bytestring s))
+  | ResultMonad.Err e ->
+    print_endline "Could not compile:";
+    cprint_endline e;
+    exit 1
+
+(* λpure input (theories/lambdapure): a program of Lean's impure LCNF at the
+   toImpure stage, as written by #export_impure of lean-to-lambdabox. It is
+   run by the Rocq interpreter of Eval.v, or translated to λANF and compiled
+   by CertiRocq's λANF pipeline to C or Wasm. *)
+module LambdaPure = Peregrine.LambdaPure
+
+type lambdapure_target = LPEval | LPC | LPWasm | LPAnf
+
+let lambdapure opts target copts fuel f_input =
+  let prog = f_input |> read_file |> bytestring_of_caml_string in
+  let stem = Filename.remove_extension f_input in
+  let fail e =
+    print_endline "Could not compile:";
+    cprint_endline e;
+    exit 1 in
+  let fuel = Peregrine.Caml_nat.nat_of_caml_int fuel in
+  (* The run of the program in the checked interpreter, only when asked for *)
+  let run = if opts.strict_verified then Some fuel else None in
+  match target with
+  | LPEval ->
+    (match LambdaPure.lambdapure_eval fuel prog with
+     | ResultMonad.Ok (r, agree) ->
+       cprint_endline r;
+       if not agree then (prerr_endline "peregrine: the result differs from the expected result of the file"; exit 2)
+     | ResultMonad.Err e ->
+       print_endline "Evaluation failed:";
+       cprint_endline e;
+       exit 1)
+  | LPC ->
+    (match LambdaPure.lambdapure_c (mk_certirocq_config copts) run prog with
+     | ResultMonad.Ok (w, p) -> check_theorem_warnings opts w; info opts "Compiled successfully:"; write_c_res opts stem p
+     | ResultMonad.Err e -> fail e)
+  | LPWasm ->
+    (match LambdaPure.lambdapure_wasm (mk_certirocq_config copts) run prog with
+     | ResultMonad.Ok (w, p) -> check_theorem_warnings opts w; info opts "Compiled successfully:"; write_wasm_res opts stem p
+     | ResultMonad.Err e -> fail e)
+  | LPAnf ->
+    (match LambdaPure.lambdapure_anf run prog with
+     | ResultMonad.Ok (w, s) -> check_theorem_warnings opts w; cprint_endline s
+     | ResultMonad.Err e -> fail e)
+
 (* The representations of nat/positive/N/Z in Rust, chosen by `rust
    --rust-numbers`. Each also has its own, deprecated, verb. *)
 type rust_numbers = {
