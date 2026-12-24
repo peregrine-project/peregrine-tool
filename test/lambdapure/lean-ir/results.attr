@@ -1,0 +1,16 @@
+; As declared.attr, without the attribute lean_numbers: a warning says that the
+; numbers are assumed not to reach 2^63.
+(attributes_config
+  ()
+  ((((MPfile ("PrimInt63" "Int63" "Cyclic" "Numbers" "Corelib")) "add") (remapped_constant None 2 false false "Nat.add"))
+   (((MPfile ("PrimInt63" "Int63" "Cyclic" "Numbers" "Corelib")) "mul") (remapped_constant None 2 false false "Nat.mul"))
+   (((MPfile ("PrimInt63" "Int63" "Cyclic" "Numbers" "Corelib")) "eqb") (remapped_constant None 2 false false "Nat.decEq"))
+   (((MPfile ("PrimInt63" "Int63" "Cyclic" "Numbers" "Corelib")) "ltb") (remapped_constant None 2 false false "Nat.decLt"))
+   (((MPfile ("PrimInt63" "Int63" "Cyclic" "Numbers" "Corelib")) "leb") (remapped_constant None 2 false false "Nat.decLe"))
+   (((MPdot (MPfile ("LeanRemap")) "Decide") "lt_dec") (remapped_constant None 2 false false "Nat.decLt")))
+  ()
+  ()
+  ((((MPfile ("PrimInt63" "Int63" "Cyclic" "Numbers" "Corelib")) "eqb") "lean_result bool false true")
+   (((MPfile ("PrimInt63" "Int63" "Cyclic" "Numbers" "Corelib")) "ltb") "lean_result bool false true")
+   (((MPfile ("PrimInt63" "Int63" "Cyclic" "Numbers" "Corelib")) "leb") "lean_result bool false true")
+   (((MPdot (MPfile ("LeanRemap")) "Decide") "lt_dec") "lean_result sumbool right left")))

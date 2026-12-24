@@ -1,0 +1,39 @@
+(executable
+ (name check)
+ (libraries Peregrine))
+
+(rule
+ (alias runtest)
+ (deps
+  (glob_files *.sexp))
+ (action
+  (run ./check.exe .)))
+
+; The programs of more/ in four parts, which dune runs in parallel
+(rule
+ (alias runtest)
+ (deps
+  (glob_files more/*.sexp))
+ (action
+  (run ./check.exe -part 1/4 more)))
+
+(rule
+ (alias runtest)
+ (deps
+  (glob_files more/*.sexp))
+ (action
+  (run ./check.exe -part 2/4 more)))
+
+(rule
+ (alias runtest)
+ (deps
+  (glob_files more/*.sexp))
+ (action
+  (run ./check.exe -part 3/4 more)))
+
+(rule
+ (alias runtest)
+ (deps
+  (glob_files more/*.sexp))
+ (action
+  (run ./check.exe -part 4/4 more)))

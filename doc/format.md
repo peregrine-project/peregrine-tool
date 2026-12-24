@@ -222,7 +222,7 @@ Field by field:
   ```
   Reorders the constructors of the given inductive according to the permutation, and supplies a fresh print name.
 
-* `custom_attributes_opts` (`custom_attributes`) — a list of `(<kername> . <string>)` pairs. Used by the Rust backend to override the default derive attribute (`#[derive(Debug, Clone)]`) on a per-inductive basis.
+* `custom_attributes_opts` (`custom_attributes`) — a list of `(<kername> . <string>)` pairs. Used by the Rust backend to override the default derive attribute (`#[derive(Debug, Clone)]`) on a per-inductive basis, and by `lean-ir` for the types of remapped constants (`lean_order`, `lean_result IND C0 C1 …`, `lean_numbers`, see [lambdapure.md](lambdapure.md#remapped-constants)).
 
 #### Remappings
 

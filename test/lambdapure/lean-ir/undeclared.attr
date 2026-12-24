@@ -1,0 +1,15 @@
+; Rocq's operations on primitive integers as Lean's on Nat, without a
+; declaration of the type of the comparisons: peregrine lean-ir refuses it.
+(attributes_config
+  ()
+  ((((MPfile ("PrimInt63" "Int63" "Cyclic" "Numbers" "Corelib")) "add") (remapped_constant None 2 false false "Nat.add"))
+   (((MPfile ("PrimInt63" "Int63" "Cyclic" "Numbers" "Corelib")) "mul") (remapped_constant None 2 false false "Nat.mul"))
+   (((MPfile ("PrimInt63" "Int63" "Cyclic" "Numbers" "Corelib")) "eqb") (remapped_constant None 2 false false "Nat.decEq"))
+   (((MPfile ("PrimInt63" "Int63" "Cyclic" "Numbers" "Corelib")) "ltb") (remapped_constant None 2 false false "Nat.decLt"))
+   (((MPfile ("PrimInt63" "Int63" "Cyclic" "Numbers" "Corelib")) "leb") (remapped_constant None 2 false false "Nat.decLe"))
+   (((MPdot (MPfile ("LeanRemap")) "CompareInt") "lt_or_gt") (remapped_constant None 2 false false "Nat.decLt"))
+   (((MPdot (MPfile ("LeanRemap")) "Decide") "lt_dec") (remapped_constant None 2 false false "Nat.decLt"))
+   (((MPfile ("Nat" "Init" "Corelib")) "sub") (remapped_constant None 2 false false "Nat.sub")))
+  ()
+  ()
+  ())

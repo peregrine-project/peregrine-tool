@@ -21,6 +21,8 @@ peregrine erase INPUT [-o OUTPUT.ast] [OPTIONS]    run only the frontend
 peregrine compile INPUT CONFIG_FILE [OPTIONS]      compile with a pipeline configuration file
 peregrine ast TYPE INPUT [OPTIONS]                 print an intermediate representation
 peregrine validate INPUT [--config FILE]           check the program and a configuration
+peregrine lean-ir INPUT [-o OUTPUT.sexp]           print the program as λpure, Lean's impure LCNF
+peregrine lambdapure TARGET INPUT.sexp [OPTIONS]   run or compile a λpure program
 peregrine help [TOPIC]
 ```
 
@@ -80,6 +82,13 @@ Runs the middle-end and writes the program it would hand to a backend, by defaul
 peregrine validate INPUT [--config FILE] [--attributes FILES]
 ```
 Parses `INPUT` and checks that it is well formed: no undefined or unsorted declarations, closed terms, no constructors in block form, exhaustive cases. It also parses and checks the configuration file and attribute files, if given. This is the quickest way to check the output of a new frontend ([frontends.md](frontends.md#writing-a-new-frontend)).
+
+### `lean-ir` and `lambdapure`
+```
+peregrine lean-ir INPUT [-o OUTPUT.sexp]
+peregrine lambdapure eval|c|wasm|anf INPUT.sexp [-o OUTPUT]
+```
+`lean-ir` prints a program as λpure, the impure phase of Lean's compiler IR. `lambdapure` reads a λpure program and runs it (`eval`), compiles it to C or WebAssembly, or prints its $\lambda_{ANF}$ term. See [lambdapure.md](lambdapure.md).
 
 ### `help`
 `peregrine help COMMAND` shows the manual of a command. `peregrine help topics` lists the topics.
@@ -172,7 +181,7 @@ These options apply to every command.
 * `-q`, `--quiet`: do not print the progress lines (`Compiling:`, `Compiled successfully:`, `Validating AST:`, `AST is valid`).
 * `-v`, `--verbose`: print the command line of the frontend tool.
 * `-d`, `--debug`: keep the temporary directory of the frontend and print its path.
-* `--strict-verified`: with the `ocaml` and `cakeml` backends, fail instead of warning when the program is outside the precondition of verified extraction's correctness theorem ([backends.md](backends.md#ocaml)). `--no-strict-verified`, the default, compiles such a program and prints a `Warning:` line on standard error. The last of the two wins. Other backends ignore the option.
+* `--strict-verified`: with the `ocaml` and `cakeml` backends, fail instead of warning when the program is outside the precondition of verified extraction's correctness theorem ([backends.md](backends.md#ocaml)). `--no-strict-verified`, the default, compiles such a program and prints a `Warning:` line on standard error. The last of the two wins. The commands `lambdapure c|wasm|anf` and `lean-ir` use the option in the same way for the checks of their theorems, and `lambdapure` then also runs the checked interpreter ([lambdapure.md](lambdapure.md)). Other backends ignore the option.
 * `--help`, `--version`
 
 

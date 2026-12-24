@@ -247,7 +247,11 @@ let copts_t =
     let doc = "Fail when the OCaml or CakeML backend cannot guarantee that the \
                program satisfies the precondition of verified extraction's \
                correctness theorem (for example, because it uses primitive \
-               strings), instead of compiling it with a warning. \
+               strings), or when $(b,lean-ir) or $(b,lambdapure) finds that a \
+               hypothesis of the correctness theorem of its translation does \
+               not hold, instead of compiling it with a warning. \
+               $(b,lambdapure) then also runs the program in the checked \
+               interpreter, with the fuel of $(b,--eval-fuel). \
                $(b,--no-strict-verified) (the default) only warns." in
     let flags = Arg.(value & vflag_all []
                        [true, info ["strict-verified"] ~docs ~doc;
@@ -471,12 +475,29 @@ let rust_aliases =
 let ast_cmd =
   backend_cmd ~pos:1 ("ast", "Print an intermediate representation", Term.(const ast_target $ certirocq_opts_t $ ast_type_arg))
 
+let lean_ir_cmd =
+  let doc = "Compile INPUT through lambda ANF (the pipeline of $(b,ast anfc)) and print it as a lambda-pure S-expression for Lean's compiler (lean-to-lambdabox, lean-ir/pg-lean-ir). The target string of each remapped constant names a Lean function." in
+  let info = Cmd.info "lean-ir" ~doc ~sdocs ~man in
+  Cmd.v info Term.(const lean_ir $ certirocq_opts_t $ copts_t $ frontend_t $ input_arg 0)
+
+let lambdapure_cmd =
+  let target =
+    let doc = "$(b,eval): run the program with the Rocq interpreter of theories/lambdapure/Eval.v and print its value; $(b,c), $(b,wasm): compile it through lambda ANF to C or WebAssembly; $(b,anf): print the lambda ANF term." in
+    Arg.(required & pos 0 (some (enum [("eval", LPEval); ("c", LPC); ("wasm", LPWasm); ("anf", LPAnf)])) None
+         & info [] ~docv:"TARGET" ~doc) in
+  let input =
+    let doc = "A lambda pure program: Lean's impure LCNF, as written by #export_impure of lean-to-lambdabox." in
+    Arg.(required & pos 1 (some file) None & info [] ~docv:"INPUT" ~doc) in
+  let doc = "Run or compile a lambda pure program (Lean's impure LCNF)" in
+  let info = Cmd.info "lambdapure" ~doc ~sdocs ~man in
+  Cmd.v info Term.(const lambdapure $ copts_t $ target $ certirocq_opts_t $ fuel_arg $ input)
+
 let main_cmd =
   let doc = "Compile Rocq, Agda and Lean programs, through LambdaBox, to C, WebAssembly, OCaml, Rust and more" in
   let man = help_secs in
   let info = Cmd.info "peregrine" ~version ~doc ~sdocs ~man ~exits in
   let default = Term.(ret (const (fun _ -> `Help (`Pager, None)) $ copts_t)) in
   Cmd.group info ~default
-    (compile_cmd :: erase_cmd :: List.map backend_cmd backends @ rust_aliases @ [ast_cmd; validate_cmd; help_cmd])
+    (compile_cmd :: erase_cmd :: List.map backend_cmd backends @ rust_aliases @ [ast_cmd; validate_cmd; lambdapure_cmd; lean_ir_cmd; help_cmd])
 
 let () = exit (Cmd.eval ~argv:(normalize_argv Sys.argv) main_cmd)

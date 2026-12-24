@@ -146,6 +146,8 @@ dist
 *.mli
 !src/ocaml/*.ml
 !src/ocaml/*.mli
+!lambdapure/**/*.ml
+!lambdapure/**/*.v
 
 agda/
 

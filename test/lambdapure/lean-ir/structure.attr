@@ -1,0 +1,8 @@
+; A target PG.dec.F allocates the structure Decidable.intro, which the program
+; represents by its Bool: refused.
+(attributes_config
+  ()
+  ((((MPfile ("Init")) "decLt") (remapped_constant None 2 false false "PG.dec.Nat.decLt")))
+  ()
+  ()
+  ((((MPfile ("Init")) "decLt") "lean_order")))

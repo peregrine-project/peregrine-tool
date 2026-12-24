@@ -301,3 +301,8 @@ jobs:
 
       - name: Tasks example (OCaml threads and Lean Task)
         run: opam exec -- make -C examples/tasks check
+
+      # Exported λpure programs: compiled to C and Wasm, run, and compared
+      # with the values of Lean's interpreter
+      - name: λpure programs (C and Wasm)
+        run: PEREGRINE="$(opam exec -- which peregrine)" opam exec -- test/lambdapure/run-c.sh

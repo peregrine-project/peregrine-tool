@@ -8,6 +8,7 @@ From Peregrine Require RustMixedRemaps.
 From Peregrine Require RustHybridRemaps.
 From Peregrine Require SerializePrimitives.
 From Peregrine Require DeserializePrimitives.
+From Peregrine.lambdapure Require LambdaPure.
 From Stdlib Require Import ExtrOcamlBasic.
 From Stdlib Require Import ExtrOCamlFloats.
 From Stdlib Require Import ExtrOCamlInt63.
@@ -110,4 +111,6 @@ Separate Extraction Pipeline.peregrine_pipeline Pipeline.peregrine_validate Pipe
                     Floats.Float32.of_bits Floats.Float.of_bits
                     Csyntax
                     Clight
-                    String.length.
+                    String.length
+                    LambdaPure.lambdapure_eval LambdaPure.lambdapure_c LambdaPure.lambdapure_wasm LambdaPure.lambdapure_anf
+                    Pipeline.peregrine_lean_ir.

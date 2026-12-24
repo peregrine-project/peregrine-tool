@@ -1,0 +1,9 @@
+; A constructor that the program does not have.
+(attributes_config
+  ()
+  ((((MPfile ("PrimInt63" "Int63" "Cyclic" "Numbers" "Corelib")) "add") (remapped_constant None 2 false false "Nat.add"))
+   (((MPfile ("PrimInt63" "Int63" "Cyclic" "Numbers" "Corelib")) "mul") (remapped_constant None 2 false false "Nat.mul"))
+   (((MPdot (MPfile ("LeanRemap")) "CompareInt") "lt_or_gt") (remapped_constant None 2 false false "Nat.decLt")))
+  ()
+  ()
+  ((((MPdot (MPfile ("LeanRemap")) "CompareInt") "lt_or_gt") "lean_result bool false true")))

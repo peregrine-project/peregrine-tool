@@ -1,0 +1,38 @@
+CaseId (obj (ctor_info "S" 1 1 0 0) ((obj (ctor_info "O" 0 0 0 0) () ())) ())
+Classy (obj (ctor_info "S" 1 1 0 0) ((obj (ctor_info "S" 1 1 0 0) ((obj (ctor_info "S" 1 1 0 0) ((obj (ctor_info "O" 0 0 0 0) () ())) ())) ())) ())
+Closure (obj (ctor_info "S" 1 1 0 0) ((obj (ctor_info "S" 1 1 0 0) ((obj (ctor_info "S" 1 1 0 0) ((obj (ctor_info "S" 1 1 0 0) ((obj (ctor_info "S" 1 1 0 0) ((obj (ctor_info "O" 0 0 0 0) () ())) ())) ())) ())) ())) ())
+Demo (obj (ctor_info "cons" 1 2 0 0) ((obj (ctor_info "true" 1 0 0 0) () ()) (obj (ctor_info "cons" 1 2 0 0) ((obj (ctor_info "false" 0 0 0 0) () ()) (obj (ctor_info "cons" 1 2 0 0) ((obj (ctor_info "true" 1 0 0 0) () ()) (obj (ctor_info "cons" 1 2 0 0) ((obj (ctor_info "false" 0 0 0 0) () ()) (obj (ctor_info "empty" 0 0 0 0) () ())) ())) ())) ())) ())
+EtaFix (obj (ctor_info "S" 1 1 0 0) ((obj (ctor_info "S" 1 1 0 0) ((obj (ctor_info "S" 1 1 0 0) ((obj (ctor_info "S" 1 1 0 0) ((obj (ctor_info "S" 1 1 0 0) ((obj (ctor_info "S" 1 1 0 0) ((obj (ctor_info "S" 1 1 0 0) ((obj (ctor_info "S" 1 1 0 0) ((obj (ctor_info "O" 0 0 0 0) () ())) ())) ())) ())) ())) ())) ())) ())) ())
+FixEtaRarg (obj (ctor_info "S" 1 1 0 0) ((obj (ctor_info "S" 1 1 0 0) ((obj (ctor_info "S" 1 1 0 0) ((obj (ctor_info "S" 1 1 0 0) ((obj (ctor_info "S" 1 1 0 0) ((obj (ctor_info "S" 1 1 0 0) ((obj (ctor_info "S" 1 1 0 0) ((obj (ctor_info "O" 0 0 0 0) () ())) ())) ())) ())) ())) ())) ())) ())
+Id (obj (ctor_info "cons" 1 2 0 0) ((obj (ctor_info "S" 1 1 0 0) ((obj (ctor_info "O" 0 0 0 0) () ())) ()) (obj (ctor_info "cons" 1 2 0 0) ((obj (ctor_info "S" 1 1 0 0) ((obj (ctor_info "S" 1 1 0 0) ((obj (ctor_info "O" 0 0 0 0) () ())) ())) ()) (obj (ctor_info "nil" 0 0 0 0) () ())) ())) ())
+Map (obj (ctor_info "cons" 1 2 0 0) ((obj (ctor_info "S" 1 1 0 0) ((obj (ctor_info "S" 1 1 0 0) ((obj (ctor_info "O" 0 0 0 0) () ())) ())) ()) (obj (ctor_info "cons" 1 2 0 0) ((obj (ctor_info "S" 1 1 0 0) ((obj (ctor_info "S" 1 1 0 0) ((obj (ctor_info "S" 1 1 0 0) ((obj (ctor_info "S" 1 1 0 0) ((obj (ctor_info "S" 1 1 0 0) ((obj (ctor_info "S" 1 1 0 0) ((obj (ctor_info "O" 0 0 0 0) () ())) ())) ())) ())) ())) ())) ()) (obj (ctor_info "cons" 1 2 0 0) ((obj (ctor_info "S" 1 1 0 0) ((obj (ctor_info "S" 1 1 0 0) ((obj (ctor_info "S" 1 1 0 0) ((obj (ctor_info "S" 1 1 0 0) ((obj (ctor_info "S" 1 1 0 0) ((obj (ctor_info "S" 1 1 0 0) ((obj (ctor_info "S" 1 1 0 0) ((obj (ctor_info "S" 1 1 0 0) ((obj (ctor_info "S" 1 1 0 0) ((obj (ctor_info "S" 1 1 0 0) ((obj (ctor_info "O" 0 0 0 0) () ())) ())) ())) ())) ())) ())) ())) ())) ())) ())) ()) (obj (ctor_info "nil" 0 0 0 0) () ())) ())) ())) ())
+Mutual (obj (ctor_info "S" 1 1 0 0) ((obj (ctor_info "O" 0 0 0 0) () ())) ())
+Nat (obj (ctor_info "S" 1 1 0 0) ((obj (ctor_info "S" 1 1 0 0) ((obj (ctor_info "S" 1 1 0 0) ((obj (ctor_info "O" 0 0 0 0) () ())) ())) ())) ())
+OddEven (obj (ctor_info "false" 0 0 0 0) () ())
+OpenCase (obj (ctor_info "S" 1 1 0 0) ((obj (ctor_info "S" 1 1 0 0) ((obj (ctor_info "S" 1 1 0 0) ((obj (ctor_info "O" 0 0 0 0) () ())) ())) ())) ())
+Params (obj (ctor_info "S" 1 1 0 0) ((obj (ctor_info "S" 1 1 0 0) ((obj (ctor_info "S" 1 1 0 0) ((obj (ctor_info "O" 0 0 0 0) () ())) ())) ())) ())
+Phantom (obj (ctor_info "S" 1 1 0 0) ((obj (ctor_info "O" 0 0 0 0) () ())) ())
+PolyLet (obj (ctor_info "S" 1 1 0 0) ((obj (ctor_info "S" 1 1 0 0) ((obj (ctor_info "O" 0 0 0 0) () ())) ())) ())
+Prims error
+IntPrim+undeclared error returns Lean's Bool
+IntPrim+declared (num 2286)
+IntPrim+declared! (num 2286)
+CompareInt+undeclared error LeanRemap.CompareInt.lt_or_gt
+CompareInt+declared (num 32)
+Decide+undeclared error LeanRemap.Decide.lt_dec
+Decide+declared (num 221)
+IntPrim+results warning PrimInt63.add => (num 2286)
+IntPrim+results! error lean_numbers
+Decide+results warning LeanRemap.Decide.lt_dec => (num 221)
+Decide+orderproof warning PrimInt63.mul => (num 112)
+CompareInt+order (num 12)
+CompareInt+absent error the program does not use a constructor false of an inductive bool
+CompareInt+unknown error whose result type peregrine does not know
+CompareInt+arity error with 1 arguments to Lean's Nat.add, which has 2
+UnaryNat+undeclared error Corelib.Init.Nat.sub is remapped to Lean's Nat.sub, and one of its arguments is a constructor
+UnaryNat+order error Corelib.Init.Nat.sub is remapped to Lean's Nat.sub, and one of its arguments is a constructor
+UnaryMatch+undeclared error Corelib.Init.Nat.sub is remapped to Lean's Nat.sub, and its result is examined by a match
+UnaryHidden+undeclared warning Corelib.Init.Nat.sub => _
+UnaryHidden+undeclared! error Corelib.Init.Nat.sub
+LeanDecide+order (num 20)
+LeanDecide+structure error Use the target Nat.decLt with the attribute "lean_order"
