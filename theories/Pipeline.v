@@ -21,6 +21,7 @@ From Peregrine Require KokaBackend.
 From Peregrine Require KokaTypedBackend.
 From Peregrine Require EvalBackend.
 From Peregrine Require ASTBackend.
+From Peregrine Require LeanIRBackend.
 From Peregrine Require NameSanitize.
 From Peregrine Require NameSanitizeCorrect EHindleyMilner.
 From Peregrine Require Import PipelineWf.
@@ -530,6 +531,30 @@ Definition peregrine_pipeline : forall (c : string + config') (attrs : list stri
 Lemma peregrine_pipeline_instance :
   peregrine_pipeline = @peregrine_pipeline_gen MetaRocq.ErasurePlugin.Erasure.fake_guard_impl.
 Proof. reflexivity. Qed.
+
+(** The [lean-ir] backend: the pipeline of [peregrine_pipeline] with the
+    configuration of [peregrine ast anfc], whose last step prints the λANF
+    program as λpure ([LeanIRBackend.extract_lean_ir]) instead of running a
+    backend. The result carries warnings, as [run_backend]'s. *)
+Definition peregrine_lean_ir_gen {guard : PCUICWfEnvImpl.abstract_guard_impl}
+  (c : string + config') (attrs : list string) (inline_recursors : bool)
+  (inl : inline_opts) (lbox : lbox_opts) (p : string) : result' (list string * string) :=
+  p <- parse_ast p;;
+  cp <- peregrine_front c attrs inline_recursors inl p;;
+  let c := (proj1_sig cp).1 in
+  p <- apply_transforms c lbox (proj1_sig cp).2 (needs_typed c) (proj2_sig cp);;
+  check_lowered c p;;
+  match c.(backend_opts) with
+  | AST {| ast_type := LambdaANFC co |} =>
+    p' <- PAst_to_EAst_box p;;
+    LeanIRBackend.extract_lean_ir c.(const_remappings_opts) c.(custom_attributes_opts) co p'
+  | _ => Err "lean-ir: expects the configuration of ast anfc"
+  end.
+
+(** The executable form, at the guard implementation of [peregrine_pipeline]. *)
+Definition peregrine_lean_ir : forall (c : string + config') (attrs : list string) (inline_recursors : bool)
+  (inl : inline_opts) (lbox : lbox_opts) (p : string), result' (list string * string) :=
+  @peregrine_lean_ir_gen MetaRocq.ErasurePlugin.Erasure.fake_guard_impl.
 
 Definition peregrine_validate (c : string + config') (attrs : list string) (p : string) : result' unit :=
   p <- parse_ast p;; (* Parse input string into AST *)
